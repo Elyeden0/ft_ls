@@ -1,0 +1,21 @@
+# Build artifacts
+*.o
+*.a
+ft_ls
+
+# Docs (plans/specs)
+docs/
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug
+*.dSYM/
