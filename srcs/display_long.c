@@ -58,7 +58,7 @@ static void	print_meta(t_entry *e, t_format *fmt, int hide_group)
 	ft_printf(" ");
 }
 
-static void	print_entry_long(t_entry *e, t_format *fmt, int hide_group)
+void	print_entry_long(t_entry *e, t_format *fmt, int hide_group)
 {
 	char	*timestr;
 

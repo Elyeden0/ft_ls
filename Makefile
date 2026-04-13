@@ -43,30 +43,30 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
 
 $(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+	@$(MAKE) -s -C $(LIBFT_DIR)
 
 $(SRCS_DIR)/%.o: $(SRCS_DIR)/%.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(BONUS_DIR)/%.o: $(BONUS_DIR)/%.c
-	$(CC) $(CFLAGS) $(INCLUDES) -I $(BONUS_DIR) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -I $(BONUS_DIR) -c $< -o $@
 
 bonus: fclean $(LIBFT) $(BONUS_OBJS)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
+	@$(CC) $(CFLAGS) $(BONUS_OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
 
 clean:
-	$(MAKE) -C $(LIBFT_DIR) clean
-	rm -f $(OBJS) $(BONUS_OBJS)
+	@$(MAKE) -s -C $(LIBFT_DIR) clean
+	@rm -f $(OBJS) $(BONUS_OBJS)
 
 fclean: clean
-	$(MAKE) -C $(LIBFT_DIR) fclean
-	rm -f $(NAME)
+	@$(MAKE) -s -C $(LIBFT_DIR) fclean
+	@rm -f $(NAME)
 
 re: fclean all
 
 rebonus: fclean bonus
 
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re bonus rebonus

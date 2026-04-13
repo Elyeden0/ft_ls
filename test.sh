@@ -242,8 +242,13 @@ echo ""
 echo "--- ERROR HANDLING ---"
 run_exit_code "nonexistent" /nonexistent_path_xyz
 run_exit_code "nonexistent + valid" /nonexistent_xyz "$TMPDIR/basic"
-run_diff "noperm dir" "$TMPDIR/noperm"
-echo "Fail OK because due to name change"
+echo ""
+
+echo "--- RUN FROM DIFFERENT CWD ---"
+run_diff "from parent dir" "$TMPDIR"
+run_diff "from parent dir -l" -l "$TMPDIR"
+run_diff "from parent dir -la" -la "$TMPDIR"
+run_diff "from parent dir -R" -R "$TMPDIR/deep"
 echo ""
 
 echo "--- SINGLE FILE TARGET ---"
