@@ -52,7 +52,7 @@ t_list		*collect_entries(char *path, t_options *opts);
 t_list		*sort_entries(t_list *entries, t_options *opts);
 void		display_entries(t_list *entries, t_options *opts,
 				int show_total);
-void		display_long(t_list *entries, int show_total);
+void		display_long(t_list *entries, int show_total, int hide_group);
 t_format	compute_format(t_list *entries);
 void		get_permissions(mode_t mode, char *perm);
 char		*format_time(time_t mtime);

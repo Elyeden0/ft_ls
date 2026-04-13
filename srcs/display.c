@@ -8,7 +8,7 @@ void	display_entries(t_list *entries, t_options *opts,
 
 	if (opts->flag_l)
 	{
-		display_long(entries, show_total);
+		display_long(entries, show_total, 0);
 		return ;
 	}
 	cur = entries;

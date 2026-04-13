@@ -33,8 +33,7 @@ BONUS_ONLY	= $(BONUS_DIR)/main_bonus.c \
 			  $(BONUS_DIR)/parse_args_bonus.c \
 			  $(BONUS_DIR)/collect_bonus.c \
 			  $(BONUS_DIR)/sort_bonus.c \
-			  $(BONUS_DIR)/display_bonus.c \
-			  $(BONUS_DIR)/color_bonus.c
+			  $(BONUS_DIR)/display_bonus.c
 
 BONUS_SRCS	= $(BONUS_ONLY) $(SHARED_SRCS)
 BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
@@ -67,5 +66,7 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+rebonus: fclean bonus
 
 .PHONY: all clean fclean re bonus

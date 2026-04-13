@@ -39,7 +39,7 @@ static void	print_size(t_entry *e, t_format *fmt)
 	}
 }
 
-static void	print_meta(t_entry *e, t_format *fmt)
+static void	print_meta(t_entry *e, t_format *fmt, int hide_group)
 {
 	char	perm[11];
 	char	*nlink;
@@ -50,16 +50,19 @@ static void	print_meta(t_entry *e, t_format *fmt)
 	print_padded(nlink, fmt->nlink_width, 0);
 	ft_printf(" ");
 	print_padded(e->owner, fmt->owner_width, 1);
-	ft_printf(" ");
-	print_padded(e->group, fmt->group_width, 1);
+	if (!hide_group)
+	{
+		ft_printf(" ");
+		print_padded(e->group, fmt->group_width, 1);
+	}
 	ft_printf(" ");
 }
 
-static void	print_entry_long(t_entry *e, t_format *fmt)
+static void	print_entry_long(t_entry *e, t_format *fmt, int hide_group)
 {
 	char	*timestr;
 
-	print_meta(e, fmt);
+	print_meta(e, fmt, hide_group);
 	print_size(e, fmt);
 	timestr = format_time(e->st.st_mtime);
 	ft_printf(" %s %s", timestr, e->name);
@@ -68,7 +71,7 @@ static void	print_entry_long(t_entry *e, t_format *fmt)
 	ft_printf("\n");
 }
 
-void	display_long(t_list *entries, int show_total)
+void	display_long(t_list *entries, int show_total, int hide_group)
 {
 	t_format	fmt;
 	t_list		*cur;
@@ -85,7 +88,7 @@ void	display_long(t_list *entries, int show_total)
 	cur = entries;
 	while (cur)
 	{
-		print_entry_long((t_entry *)cur->content, &fmt);
+		print_entry_long((t_entry *)cur->content, &fmt, hide_group);
 		cur = cur->next;
 	}
 }
