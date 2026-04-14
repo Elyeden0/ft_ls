@@ -26,14 +26,15 @@ void	process_dir_bonus(char *path, t_options_bonus *opts, int header)
 {
 	t_list	*entries;
 
+	if (header)
+		ft_printf("%s:\n", path);
+	errno = 0;
 	entries = collect_entries_bonus(path, opts);
 	if (!entries && errno != 0)
 	{
 		g_status = 2;
 		return ;
 	}
-	if (header)
-		ft_printf("%s:\n", path);
 	entries = sort_entries_bonus(entries, opts);
 	display_entries_bonus(entries, opts, 1);
 	if (opts->flag_R)
